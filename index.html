@@ -25,10 +25,9 @@
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
   header{
     border-bottom:1px solid var(--line);
-    padding:18px 0;
+    padding:16px 0;
   }
-  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .logo{height:56px;width:auto;display:block}
+  .head-inner{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
   nav a{
     color:var(--muted);
     text-decoration:none;
@@ -36,7 +35,15 @@
     font-size:15px;
   }
   nav a:hover{color:var(--text)}
-  .hero{padding:64px 0 56px;text-align:center}
+  .hero{padding:56px 0 56px;text-align:center}
+  .hero-logo{
+    width:auto;
+    max-width:280px;
+    height:auto;
+    display:block;
+    margin:0 auto 30px;
+    border-radius:14px;
+  }
   .hero h1{
     font-size:clamp(30px,6vw,46px);
     line-height:1.15;
@@ -117,7 +124,6 @@
 
 <header>
   <div class="wrap head-inner">
-    <img src="logo.png" alt="Beauty &amp; the Beast Boarding" class="logo">
     <nav>
       <a href="#species">Species</a>
       <a href="#prices">Prices</a>
@@ -129,8 +135,9 @@
 </header>
 
 <div class="wrap hero">
-  <h1>Beauty &amp; the Beast Boarding</h1>
-  <p>Small, careful reptile boarding in Somerset. Your animal stays in its own setup, on its own routine, with someone who keeps the same species at home.</p>
+  <img src="logo.png" alt="Beauty &amp; the Beast Boarding" class="hero-logo">
+  <h1>Reptile boarding in Somerset</h1>
+  <p>Small, careful boarding for your reptile. They stay in their own setup, on their own routine, with someone who keeps the same species at home.</p>
   <a class="btn" href="#contact">Enquire about a stay</a>
   <a class="btn secondary" href="salad-studio/">Visit the Salad Studio</a>
 </div>
@@ -165,7 +172,7 @@
       <tr><td>Western hognose snake</td><td>—</td></tr>
       <tr><td>Ball python</td><td>—</td></tr>
     </table>
-    <p class="note">Prices are per week and include food, heating and enclosure. Fill in the rest as you work them out.</p>
+    <p class="note">Prices are per week and include food, heating and enclosure.</p>
   </div>
 </section>
 
