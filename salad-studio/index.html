@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c">
+<title>Salad Studio — fresh salads for reptiles (demo site)</title>
+<meta name="description" content="Salad Studio is a little demo salad bar making fresh pre-made salads for bearded dragons, tortoises and iguanas, plus gut-load greens for live insects.">
+<style>
+  :root{
+    --bg:#0b0d0c;
+    --ink:#f4efe4;
+    --muted:#a9b3a6;
+    --accent:#c9a227;
+    --accent-dark:#a8851a;
+    --leaf:#1f6b4a;
+    --ground:#121a16;
+    --surface:#151a17;
+    --line:#2b3a31;
+    --r:28px;
+    --shadow:0 18px 44px -26px rgba(22,38,26,.45);
+    --display:"Epilogue",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.02rem;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  .fill{
+    background:rgba(201,162,39,.14);
+    color:#e0c05a;
+    border-bottom:2px dashed rgba(201,162,39,.55);
+    padding:.05em .3em;
+    border-radius:6px;
+    font-weight:700;
+    white-space:normal;
+  }
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+  /* ---------- header ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,12,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink)}
+  .brand .mark{
+    width:38px;height:38px;flex:none;border-radius:58% 42% 52% 48%/47% 53% 47% 53%;
+    background:radial-gradient(circle at 32% 28%,#2f8a5f,#1c5c40 62%,#123a29);
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),0 0 0 1px rgba(201,162,39,.55);
+    display:grid;place-items:center;
+  }
+  .brand .mark svg{width:22px;height:22px}
+  .nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .nav a{
+    display:inline-block;text-decoration:none;font-weight:600;color:var(--muted);
+    padding:9px 13px;border-radius:999px;font-size:.95rem;
+  }
+  .nav a:hover{color:var(--ink);background:var(--ground)}
+  .nav a.cta{
+    background:var(--accent);color:#14100a;padding:11px 20px;box-shadow:0 10px 22px -12px rgba(201,162,39,.75);
+  }
+  .nav a.cta:hover{background:var(--accent-dark);color:#14100a}
+  .menu-btn{
+    display:none;margin-left:auto;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:10px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
+  }
+  .menu-btn svg{width:16px;height:16px}
+  @media (max-width:860px){
+    .menu-btn{display:inline-flex}
+    .nav{
+      display:none;position:absolute;left:clamp(20px,5vw,40px);right:clamp(20px,5vw,40px);top:calc(100% + 8px);
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:var(--surface);border:1px solid var(--line);border-radius:22px;
+      padding:12px;box-shadow:var(--shadow);
+    }
+    .nav.open{display:flex}
+    .nav a{padding:13px 16px;border-radius:16px;font-size:1rem}
+    .nav a.cta{text-align:center;margin-top:4px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(36px,7vw,84px);overflow:hidden}
+  .hero-grid{display:grid;gap:clamp(26px,5vw,52px);align-items:center}
+  .hero-copy{max-width:36rem}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:.86rem;letter-spacing:.02em;color:#e0c05a;
+    background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:7px 14px;
+  }
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:#2f8a5f}
+  h1{
+    font-size:clamp(2.6rem,9vw,4.5rem);
+    margin:16px 0 0;
+  }
+  h1 em{font-style:normal;color:#c9a227;display:block;font-size:.42em;letter-spacing:-.01em;margin-top:.5em}
+  .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.2rem);color:var(--muted);margin-top:16px;max-width:33rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--body);font-weight:800;font-size:1rem;text-decoration:none;
+    border-radius:999px;padding:15px 26px;border:2px solid transparent;cursor:pointer;
+    transition:transform .16s ease,background .16s ease,color .16s ease;
+  }
+  .btn-primary{background:var(--accent);color:#14100a;box-shadow:0 14px 28px -16px rgba(201,162,39,.85)}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:#e0c05a;transform:translateY(-2px)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:.92rem;color:var(--muted)}
+  .hero-facts span{display:inline-flex;align-items:center;gap:8px}
+  .hero-facts b{color:var(--ink);font-weight:800}
+  .hero-media{position:relative;display:flex;justify-content:center}
+  .hero-blob{
+    position:absolute;inset:auto 4% -6% -2%;height:78%;z-index:0;
+    background:var(--ground);
+    border-radius:58% 42% 46% 54%/44% 48% 52% 56%;
+  }
+  .hero-photo{
+    position:relative;z-index:1;width:100%;max-width:540px;aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:52% 48% 44% 56%/50% 46% 54% 50%;
+    box-shadow:var(--shadow);
+  }
+  .hero-badge{
+    position:absolute;z-index:2;bottom:8%;left:-2%;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:12px 18px;box-shadow:var(--shadow);font-size:.86rem;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-badge .leaf{width:30px;height:30px;border-radius:50%;background:rgba(31,107,74,.28);display:grid;place-items:center;flex:none}
+  .hero-badge small{display:block;font-weight:600;color:var(--muted);font-size:.76rem}
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .hero-media{margin-right:calc(-1 * clamp(20px,5vw,40px))}
+    .hero-photo{max-width:600px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(48px,8vw,86px) 0}
+  .sec-head{max-width:38rem;margin-bottom:clamp(24px,4vw,40px)}
+  h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+  .band{background:var(--ground);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* menu cards */
+  .cards{display:grid;gap:clamp(16px,3vw,24px);grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 14px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(0,0,0,.8)}
+  .card img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;
+  }
+  .card-body{padding:0 8px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .card h3{font-size:1.16rem}
+  .price{
+    font-family:var(--display);font-weight:800;font-size:.95rem;white-space:nowrap;
+    background:rgba(201,162,39,.14);color:#e0c05a;border-radius:999px;padding:5px 12px;
+  }
+  .card p{font-size:.95rem;color:var(--muted)}
+  .card .meta{
+    margin-top:auto;font-size:.8rem;font-weight:700;color:#6fbf94;
+    letter-spacing:.01em;
+  }
+  .addons{
+    margin-top:22px;background:var(--surface);border:1px dashed var(--line);border-radius:22px;
+    padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;
+    font-size:.95rem;color:var(--muted);
+  }
+  .addons b{color:var(--ink);font-family:var(--display);font-size:1rem}
+
+  /* how it works */
+  .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .step{
+    background:rgba(21,26,23,.9);border:1px solid var(--line);border-radius:24px;padding:24px 22px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .step .num{
+    width:40px;height:40px;border-radius:58% 42% 50% 50%/46% 54% 46% 54%;
+    background:var(--accent);color:#14100a;font-family:var(--display);font-weight:800;
+    display:grid;place-items:center;font-size:1.05rem;
+  }
+  .step h3{font-size:1.1rem}
+  .step p{font-size:.94rem;color:var(--muted)}
+
+  /* about */
+  .about-grid{display:grid;gap:clamp(24px,5vw,54px);align-items:center}
+  @media (min-width:880px){.about-grid{grid-template-columns:1fr 1.05fr}}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c">
+<title>Salad Studio — fresh salads for reptiles (demo site)</title>
+<meta name="description" content="Salad Studio is a little demo salad bar making fresh pre-made salads for bearded dragons, tortoises and iguanas, plus gut-load greens for live insects.">
+<style>
+  :root{
+    --bg:#0b0d0c;
+    --ink:#f4efe4;
+    --muted:#a9b3a6;
+    --accent:#c9a227;
+    --accent-dark:#a8851a;
+    --leaf:#1f6b4a;
+    --ground:#121a16;
+    --surface:#151a17;
+    --line:#2b3a31;
+    --r:28px;
+    --shadow:0 18px 44px -26px rgba(22,38,26,.45);
+    --display:"Epilogue",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.02rem;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  .fill{
+    background:rgba(201,162,39,.14);
+    color:#e0c05a;
+    border-bottom:2px dashed rgba(201,162,39,.55);
+    padding:.05em .3em;
+    border-radius:6px;
+    font-weight:700;
+    white-space:normal;
+  }
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+  /* ---------- header ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,12,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink)}
+  .brand .mark{
+    width:38px;height:38px;flex:none;border-radius:58% 42% 52% 48%/47% 53% 47% 53%;
+    background:radial-gradient(circle at 32% 28%,#2f8a5f,#1c5c40 62%,#123a29);
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),0 0 0 1px rgba(201,162,39,.55);
+    display:grid;place-items:center;
+  }
+  .brand .mark svg{width:22px;height:22px}
+  .nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .nav a{
+    display:inline-block;text-decoration:none;font-weight:600;color:var(--muted);
+    padding:9px 13px;border-radius:999px;font-size:.95rem;
+  }
+  .nav a:hover{color:var(--ink);background:var(--ground)}
+  .nav a.cta{
+    background:var(--accent);color:#14100a;padding:11px 20px;box-shadow:0 10px 22px -12px rgba(201,162,39,.75);
+  }
+  .nav a.cta:hover{background:var(--accent-dark);color:#14100a}
+  .menu-btn{
+    display:none;margin-left:auto;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:10px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
+  }
+  .menu-btn svg{width:16px;height:16px}
+  @media (max-width:860px){
+    .menu-btn{display:inline-flex}
+    .nav{
+      display:none;position:absolute;left:clamp(20px,5vw,40px);right:clamp(20px,5vw,40px);top:calc(100% + 8px);
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:var(--surface);border:1px solid var(--line);border-radius:22px;
+      padding:12px;box-shadow:var(--shadow);
+    }
+    .nav.open{display:flex}
+    .nav a{padding:13px 16px;border-radius:16px;font-size:1rem}
+    .nav a.cta{text-align:center;margin-top:4px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(36px,7vw,84px);overflow:hidden}
+  .hero-grid{display:grid;gap:clamp(26px,5vw,52px);align-items:center}
+  .hero-copy{max-width:36rem}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:.86rem;letter-spacing:.02em;color:#e0c05a;
+    background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:7px 14px;
+  }
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:#2f8a5f}
+  h1{
+    font-size:clamp(2.6rem,9vw,4.5rem);
+    margin:16px 0 0;
+  }
+  h1 em{font-style:normal;color:#c9a227;display:block;font-size:.42em;letter-spacing:-.01em;margin-top:.5em}
+  .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.2rem);color:var(--muted);margin-top:16px;max-width:33rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--body);font-weight:800;font-size:1rem;text-decoration:none;
+    border-radius:999px;padding:15px 26px;border:2px solid transparent;cursor:pointer;
+    transition:transform .16s ease,background .16s ease,color .16s ease;
+  }
+  .btn-primary{background:var(--accent);color:#14100a;box-shadow:0 14px 28px -16px rgba(201,162,39,.85)}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:#e0c05a;transform:translateY(-2px)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:.92rem;color:var(--muted)}
+  .hero-facts span{display:inline-flex;align-items:center;gap:8px}
+  .hero-facts b{color:var(--ink);font-weight:800}
+  .hero-media{position:relative;display:flex;justify-content:center}
+  .hero-blob{
+    position:absolute;inset:auto 4% -6% -2%;height:78%;z-index:0;
+    background:var(--ground);
+    border-radius:58% 42% 46% 54%/44% 48% 52% 56%;
+  }
+  .hero-photo{
+    position:relative;z-index:1;width:100%;max-width:540px;aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:52% 48% 44% 56%/50% 46% 54% 50%;
+    box-shadow:var(--shadow);
+  }
+  .hero-badge{
+    position:absolute;z-index:2;bottom:8%;left:-2%;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:12px 18px;box-shadow:var(--shadow);font-size:.86rem;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-badge .leaf{width:30px;height:30px;border-radius:50%;background:rgba(31,107,74,.28);display:grid;place-items:center;flex:none}
+  .hero-badge small{display:block;font-weight:600;color:var(--muted);font-size:.76rem}
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .hero-media{margin-right:calc(-1 * clamp(20px,5vw,40px))}
+    .hero-photo{max-width:600px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(48px,8vw,86px) 0}
+  .sec-head{max-width:38rem;margin-bottom:clamp(24px,4vw,40px)}
+  h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+  .band{background:var(--ground);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* menu cards */
+  .cards{display:grid;gap:clamp(16px,3vw,24px);grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 14px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(0,0,0,.8)}
+  .card img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;
+  }
+  .card-body{padding:0 8px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .card h3{font-size:1.16rem}
+  .price{
+    font-family:var(--display);font-weight:800;font-size:.95rem;white-space:nowrap;
+    background:rgba(201,162,39,.14);color:#e0c05a;border-radius:999px;padding:5px 12px;
+  }
+  .card p{font-size:.95rem;color:var(--muted)}
+  .card .meta{
+    margin-top:auto;font-size:.8rem;font-weight:700;color:#6fbf94;
+    letter-spacing:.01em;
+  }
+  .addons{
+    margin-top:22px;background:var(--surface);border:1px dashed var(--line);border-radius:22px;
+    padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;
+    font-size:.95rem;color:var(--muted);
+  }
+  .addons b{color:var(--ink);font-family:var(--display);font-size:1rem}
+
+  /* how it works */
+  .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .step{
+    background:rgba(21,26,23,.9);border:1px solid var(--line);border-radius:24px;padding:24px 22px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .step .num{
+    width:40px;height:40px;border-radius:58% 42% 50% 50%/46% 54% 46% 54%;
+    background:var(--accent);color:#14100a;font-family:var(--display);font-weight:800;
+    display:grid;place-items:center;font-size:1.05rem;
+  }
+  .step h3{font-size:1.1rem}
+  .step p{font-size:.94rem;color:var(--muted)}
+
+  /* about */
+  .about-grid{display:grid;gap:clamp(24px,5vw,54px);align-items:center}
+  @media (min-width:880px){.about-grid{grid-template-columns:1fr 1.05fr}  
+  .about-photo-wrap{position:relative;display:flex;justify-content:center}
+  .about-photo-wrap::before{
+    content:"";position:absolute;width:72%;aspect-ratio:1/1;left:-6%;top:8%;
+    background:#14261d;border-radius:46% 54% 58% 42%/52% 46% 54% 48%;
+  }
+  .about-photo{
+    position:relative;width:min(100%,430px);aspect-ratio:4/5;object-fit:cover;
+    border-radius:44% 56% 48% 52%/52% 48% 52% 48%;box-shadow:var(--shadow);
+  }
+  .about-copy p{color:var(--muted);margin-top:14px;font-size:1.03rem}
+  .quote{
+    font-family:var(--display);font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.25;font-weight:700;
+    color:var(--ink);border-left:5px solid var(--accent);padding-left:20px;margin:24px 0 0;
+  }
+  .ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .ticks li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem;color:var(--muted)}
+  .ticks svg{width:20px;height:20px;flex:none;margin-top:2px}
+
+  /* contact */
+  .contact-grid{display:grid;gap:clamp(24px,4vw,44px)}
+  @media (min-width:900px){.contact-grid{grid-template-columns:.85fr 1.15fr}}
+  .contact-side p{color:var(--muted);margin-top:14px}
+  .ways{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+  .ways li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;font-size:.95rem}
+  .ways b{display:block;font-family:var(--display);font-size:.98rem;margin-bottom:2px}
+  .ways span{color:var(--muted)}
+  form{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);display:grid;gap:16px;
+  }
+  .field{display:grid;gap:7px}
+  label{font-weight:700;font-size:.9rem}
+  input,select,textarea{
+    font:inherit;font-size:1rem;color:var(--ink);background:#0f1412;
+    border:1px solid var(--line);border-radius:16px;padding:13px 15px;width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);background:#0f1412}
+  textarea{min-height:120px;resize:vertical}
+  .form-row{display:grid;gap:16px}
+  @media (min-width:620px){.form-row{grid-template-columns:1fr 1fr}}
+  .note{font-size:.82rem;color:var(--muted)}
+  .form-msg{
+    display:none;background:rgba(31,107,74,.22);border:1px solid rgba(47,138,95,.6);border-radius:18px;
+    padding:16px 18px;font-size:.95rem;font-weight:600;color:#a9e0c2;
+  }
+  .form-msg.show{display:block}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:clamp(36px,6vw,54px) 0 40px;text-align:center;background:var(--bg)}
+  .foot-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.1rem}
+  .foot-brand .mark{
+    width:34px;height:34px;border-radius:58% 42% 52% 48%/47% 53% 47% 53%;
+    background:radial-gradient(circle at 32% 28%,#2f8a5f,#1c5c40 62%,#123a29);
+    box-shadow:0 0 0 1px rgba(201,162,39,.55);
+    display:grid;place-items:center;flex:none;
+  }
+  .foot-brand .mark svg{width:20px;height:20px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:18px 0}
+  .foot-links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;padding:6px 12px;border-radius:999px}
+  .foot-links a:hover{background:var(--ground);color:var(--ink)}
+  .foot-note{
+    display:inline-block;margin-top:10px;font-size:.85rem;font-weight:700;color:#e0c05a;
+    background:rgba(201,162,39,.10);border:1px dashed rgba(201,162,39,.45);border-radius:999px;padding:9px 18px;
+  }
+  .foot-fine{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Salad Studio home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C7 19 4 15 4 10c4-1 7 1 8 4 1-4 4-6 8-6 0 6-3 11-8 13Z" fill="#e0c05a" opacity=".9"/><path d="M12 20c0-5 1-9 4-12" stroke="#123a29" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span>Salad Studio</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Menu
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#menu">What we make</a>
+      <a href="#custom">Custom mixes</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Message us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker"><span class="dot" aria-hidden="true"></span>Freshly made in Tatworth, Somerset</span>
+        <h1>Salad Studio<em>little salads, made fresh every day.</em></h1>
+        <p class="lede">Pre-made salad bowls for bearded dragons, tortoises and iguanas — plus gut-load greens for the insects your gecko eats. Chopped the morning you get them, packed in compostable tubs, ready to scoop straight into the viv.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">See the salads</a>
+          <a class="btn btn-ghost" href="#how">How ordering works</a>
+        </div>
+        <div class="hero-facts">
+          <span><b>Fresh daily</b> · chopped that morning</span>
+          <span><b>Pick-up</b> or trackable postage</span>
+          <span><b>Eco tubs</b> · keeps for days</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <span class="hero-blob" aria-hidden="true"></span>
+        <img class="hero-photo" alt="A cream bowl of fresh chopped greens, grated squash, carrot and edible pansy petals on a pale green backdrop" src="salad-studio/hero.jpg">
+        <div class="hero-badge">
+          <span class="leaf" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 20c0-6 2-10 7-12-1 8-3 11-7 12Z" fill="#c9a227"/><path d="M12 20C7 18 4 15 4 11c4 0 7 3 8 9Z" fill="#2f8a5f"/></svg>
+          </span>
+          <span>Made this morning<small>Small batches, nothing frozen</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What we make</h2>
+        <p>Four everyday bowls, each chopped small enough to eat without a fight and mixed for the reptile it's for. Prices are per tub.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src="salad-studio/dragon.jpg" alt="A pale bowl of finely chopped dark leafy salad dusted with golden pollen">
+          <div class="card-body">
+            <div class="card-top"><h3>Bearded Dragon Daily</h3><span class="price">£2.50</span></div>
+            <p>Dandelion and rocket, grated squash, a few carrot shreds and one edible petal, finished with a dusting of bee pollen.</p>
+            <span class="meta">Adults &amp; juveniles · keeps 3 days</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="salad-studio/gecko.jpg" alt="A small white dish of finely chopped green herb salad with tiny yellow flowers, ready for live insects">
+          <div class="card-body">
+            <div class="card-top"><h3>Gut-Load Greens</h3><span class="price">£1.80</span></div>
+            <p>A small tub of dandelion, cress and clover to feed your crickets, locusts or roaches before they become dinner. Better-fed insects make a better meal for your gecko.</p>
+            <span class="meta">For live insects · keeps 3 days</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="salad-studio/tortoise.jpg" alt="A wide bowl of tortoise greens with hibiscus flowers, kale, carrot and orange petals">
+          <div class="card-body">
+            <div class="card-top"><h3>Tortoise Greens</h3><span class="price">£3.20</span></div>
+            <p>Hibiscus flowers, dandelion, plantain and kale with grated carrot and nasturtium. Lots of fibre, none of the sugary fruit.</p>
+            <span class="meta">Generous handful · keeps 4 days</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="salad-studio/iguana.jpg" alt="A large bowl of chopped collards, carrot, mango, squash and flat parsley">
+          <div class="card-body">
+            <div class="card-top"><h3>Iguana Big Bowl</h3><span class="price">£4.50</span></div>
+            <p>Chopped collards, mango, carrot and squash with parsley on top. The biggest bowl we do — a proper meal for a big lizard.</p>
+            <span class="meta">Large 
+              
+              bowl · keeps 3 days</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="addons">
+        <b>Little extras:</b>
+        <span>Calcium dusting — free, just ask</span>
+        <span>Flower topper — 30p</span>
+        <span>Mixed box of four bowls — £10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM MIX -->
+  <section id="custom" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Mixed to your reptile</h2>
+        <p>Every bowl can be built around your animal instead of the standard recipe. Tell us the species and what they can't have, and we'll mix it to suit.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Tell us the species</h3>
+          <p>Bearded dragon, tortoise, iguana, or something we haven't listed — plus their age and size, so the portion is right.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Say what's out</h3>
+          <p>Allergies, a fussy eater, a vet's advice, or an ingredient you'd rather skip. Leave it out, swap it for something else.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>We check before we chop</h3>
+          <p>Nothing goes in the tub unless it's safe for that species. If we're not sure, we'll ask rather than guess.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Same price, same tub</h3>
+          <p>A custom mix costs the same as the standard bowl it's based on. Just say "custom mix" when you message.</p>
+        </div>
+      </div>
+
+      <div class="addons">
+        <b>Good to know:</b>
+        <span>Custom mixes are made to order — allow a day's notice</span>
+        <span>We'll always confirm the ingredients with you first</span>
+        <span>Not sure what's safe? Ask, and we'll check</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>No shop, no checkout, no card details. It's a small kitchen — you message, I make it, you collect or I post it.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Say hello on Vinted or Facebook Marketplace</h3>
+          <p>Our listings live there — just message which bowls you'd like and what you keep. No account needed to look.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>We chop it that morning</h3>
+          <p>Everything is cut fresh the day it's collected or posted, then packed in compostable tubs that go straight in the fridge.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Pick up or get it posted</h3>
+          <p>Local pick-up around Tatworth and Chard, or packed in a rigid eco box and posted tracked so it arrives still crisp.</p>
+        </div>
+        <div class="step">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Store it, scoop it, repeat</h3>
+          <p>Keeps fresh for days in the fridge. Scoop out what you need each day and the tub stays good to the last bowl.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="band">
+    <div class="wrap about-grid">
+      <div class="about-photo-wrap">
+        <img class="about-photo" src="salad-studio/about.jpg" alt="A bowl of chopped greens, grated squash, carrot and edible petals on a pale sage backdrop">
+      </div>
+      <div class="about-copy">
+        <h2>A tiny kitchen, one salad at a time</h2>
+        <p>Salad Studio started because bagged salad from the supermarket is the wrong size, the wrong mix and half a week old by the time you open it. A reptile doesn't eat half a bag of rocket before it goes slimy.</p>
+        <p>So this is the small version: proper reptile-safe greens, chopped to the right size, tubs the right amount, made the same day. Everything is bought as locally as possible, and the tubs and paper tape are compostable.</p>
+        <blockquote class="quote">"A few salad days a week is all a lot of reptiles actually need — it just has to be fresh, and the right size."</blockquote>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(201,162,39,.16)"/><path d="m8 12.5 2.6 2.6L16 9.7" stroke="#e0c05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reptile-safe greens only — no onion, no spinach, no iceberg</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(201,162,39,.16)"/><path d="m8 12.5 2.6 2.6L16 9.7" stroke="#e0c05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compostable tubs, paper tape, no plastic film</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(201,162,39,.16)"/><path d="m8 12.5 2.6 2.6L16 9.7" stroke="#e0c05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mixed to your species and size, not one bag for everyone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-side">
+        <h2>Questions?</h2>
+        <p>Ask about portions, postage, what suits your animal — or tell me what you'd like in the box. I answer every message.</p>
+        <ul class="ways">
+          <li><b>Message on Vinted or Facebook Marketplace</b><span><mark class="fill">Beauty & the Beast Boarding</mark></span></li>
+          <li><b>Email</b><span><mark class="fill">BeautyandtheBeastBoarding@gmail.com</mark></span></li>
+          <li><b>Pick-up</b><span>Tatworth, Somerset — <mark class="fill">Dykes hills chard post office</mark></span></li>
+        </ul>
+      </div>
+
+      <div>
+        <form id="enquiry" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Jo">
+            </div>
+            <div class="field">
+              <label for="email">Email or Messenger name</label>
+              <input id="email" name="email" type="text" autocomplete="email" placeholder="e.g. jo@email.com">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pet">What have you got?</label>
+            <select id="pet" name="pet">
+              <option>Bearded dragon</option>
+              <option>Leopard gecko (gut-load greens)</option>
+              <option>Tortoise</option>
+              <option>Iguana</option>
+              <option>A few of them!</option>
+              <option>Something else</option>
+              <option>Custom mix — tell us below</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Message</label>
+            <textarea id="msg" name="msg" placeholder="e.g. one Bearded Dragon Daily and two Tortoise Greens, collected on Saturday?"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <p class="note">This is a demo page, so nothing is sent anywhere and no details are stored.</p>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite">
+            <b>This is a demo — no messages are sent 💚</b><br>
+            On the real site your enquiry would land in the Salad Studio inbox and get a reply within a day.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C7 19 4 15 4 10c4-1 7 1 8 4 1-4 4-6 8-6 0 6-3 11-8 13Z" fill="#e0c05a" opacity=".9"/><path d="M12 20c0-5 1-9 4-12" stroke="#123a29" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      Salad Studio
+    </span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#menu">What we make</a>
+      <a href="#custom">Custom mixes</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Questions</a>
+    </nav>
+    <span class="foot-note">Demo website — not a live shop</span>
+    <p class="foot-fine">Salad Studio · Tatworth, Somerset · Made as a preview of a real site</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('nav');
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && nav.classList.contains('open')){
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+      }
+    });
+
+    var form = document.getElementById('enquiry');
+    var msg = document.getElementById('formMsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.classList.add('show');
+      msg.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  })();
+</script>
+</body>
+</html>
+ 
+  
